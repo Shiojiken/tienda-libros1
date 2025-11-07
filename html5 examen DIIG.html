@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Tienda de Libros</title>
+<style>
+  body { font-family: Arial; margin: 20px; }
+  form { background: #eee; padding: 10px; width: 280px; margin-bottom: 20px; }
+  label { display: block; margin-top: 8px; }
+  input, select { width: 100%; }
+  button { margin-top: 10px; width: 100%; }
+</style>
+</head>
+<body>
+
+<h2>Crear cuenta</h2>
+
+<form id="form1">
+  <label>Nombre:</label>
+  <input id="nombre">
+
+  <label>Apellidos:</label>
+  <input id="apellidos">
+
+  <label>Teléfono (ej. 123 45 67 89):</label>
+  <input id="telefono">
+
+  <label>Password:</label>
+  <input type="password" id="pass">
+
+  <label>Área de interés:</label>
+  <select id="interes">
+    <option>Programación</option>
+    <option>Diseño</option>
+    <option>Ciencias</option>
+  </select>
+
+  <label>Fecha de nacimiento:</label>
+  <input type="date" id="fecha">
+
+  <label><input type="checkbox" id="acepto"> Acepto los términos</label>
+
+  <button type="button" onclick="crearCuenta()">Agregar</button>
+</form>
+
+<div id="libros" style="display:none;">
+  <h2>Compra de libros</h2>
+  <form>
+    <label>Libro:</label>
+    <select id="libro">
+      <option>JavaScript Fácil</option>
+      <option>Diseño Web</option>
+      <option>Ciencia para Todos</option>
+    </select>
+
+    <label>Precio:</label>
+    <input id="precio" type="number" step="0.01">
+
+    <label>IVA:</label>
+    <select id="iva">
+      <option value="0.10">Reducido (10%)</option>
+      <option value="0.21">Normal (21%)</option>
+    </select>
+
+    <label>Total:</label>
+    <input id="total" readonly>
+
+    <button type="button" onclick="calcular()">Calcular</button>
+  </form>
+</div>
+
+<script>
+function crearCuenta() {
+  let nombre = document.getElementById("nombre").value;
+  let tel = document.getElementById("telefono").value;
+  let pass = document.getElementById("pass").value;
+  let acepto = document.getElementById("acepto").checked;
+
+  if(nombre=="" || tel=="" || pass==""){
+    alert("Completa todos los campos");
+    return;
+  }
+  if(pass.length < 8){
+    alert("La contraseña debe tener al menos 8 caracteres");
+    return;
+  }
+  if(!acepto){
+    alert("Debes aceptar los términos");
+    return;
+  }
+
+  alert("Cuenta creada correctamente");
+  document.getElementById("form1").style.display="none";
+  document.getElementById("libros").style.display="block";
+}
+
+function calcular() {
+  let precio = parseFloat(document.getElementById("precio").value);
+  let iva = parseFloat(document.getElementById("iva").value);
+  if(isNaN(precio)){
+    alert("Introduce un número válido");
+    return;
+  }
+  let total = precio + (precio * iva);
+  document.getElementById("total").value = total.toFixed(2);
+}
+</script>
+
+</body>
+</html>
